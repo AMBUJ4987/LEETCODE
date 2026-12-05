@@ -13,7 +13,7 @@ class Solution:
         temp = head
         prev = dummy
         while temp:
-            if prev.next.val==c and temp is not None:
+            if temp.val == c:
                 prev.next = temp.next
                 temp=temp.next
                 continue
