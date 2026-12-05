@@ -13,12 +13,10 @@ class Solution:
         temp = head
         prev = dummy
         while temp:
-            if temp.val==c and temp.next is not None:
-                temp.val = temp.next.val
-                temp.next= temp.next.next
+            if prev.next.val==c and temp is not None:
+                prev.next = temp.next
+                temp=temp.next
                 continue
-            elif temp.val==c and temp.next is None:
-                prev.next= None
             if temp.next is not None:
                 prev = temp
                 temp=temp.next
