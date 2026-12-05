@@ -11,7 +11,7 @@ class Solution:
         while f and f.next:
             s = s.next
             f = f.next.next
-            if s == f:
+            if s is f:
                 return True
         return False
         
