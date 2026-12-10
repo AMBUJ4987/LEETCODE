@@ -5,15 +5,14 @@
 #         self.next = next
 class Solution:
     def deleteDuplicates(self, head: ListNode | None) -> ListNode | None:
-        dummy = ListNode(float('inf'))
+        dummy = ListNode(float('-inf'))
         dummy.next = head
-        temp=head
-        prev = dummy
+        temp = head
         while temp:
-            if prev.val == temp.val:
-                prev.next=temp.next
-                temp=temp.next
+            if temp.val == dummy.val:
+                dummy.next=temp.next
+                temp = temp.next
                 continue
-            prev=temp
-            temp=temp.next
+            temp = temp.next
+            dummy = dummy.next
         return head
