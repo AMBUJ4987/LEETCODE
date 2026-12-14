@@ -1,16 +1,15 @@
 class Solution:
     def canVisitAllRooms(self, rooms: list[list[int]]) -> bool:
-        visited = set()
-        stack = [0]
+        l = [0]
+        id = 0
+        visit = []
 
-        while stack:
-            room = stack.pop()
-
-            if room not in visited:
-                visited.add(room)
-
-                for key in rooms[room]:
-                    if key not in visited:
-                        stack.append(key)
-
-        return len(visited) == len(rooms)
+        while id < len(l):
+            s = rooms[l[id]]
+            for i in s:
+                if i in visit or i in l:
+                    continue
+                l.append(i)
+            visit.append(l[id])
+            id += 1
+        return len(visit) == len(rooms)
